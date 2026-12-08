@@ -4,326 +4,735 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>وصلني | WASSLNI by SZ11</title>
+<title>وصلني | By SZ11</title>
+
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
 :root {
-  --olive:#596b38;
-  --dark:#405126;
-  --light:#edf1e5;
-  --white:#fff;
+  --green: #062b19;
+  --green2: #0b4428;
+  --gold: #f6c526;
+  --white: #ffffff;
+  --bg: #f2f5f0;
+  --text: #102b1c;
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  font-family:Tahoma,Arial,sans-serif;
-  background:#f5f7f2;
-  color:#20251b;
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-header{
-  height:72px;
-  background:white;
-  border-bottom:1px solid #e7eadf;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 6%;
-  position:sticky;
-  top:0;
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
 }
-.brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  color:var(--olive);
-  font-weight:bold;
-  font-size:23px;
+
+button, input {
+  font-family: inherit;
 }
-.logo{
-  width:42px;
-  height:42px;
-  background:var(--olive);
-  border-radius:14px;
-  color:white;
-  display:grid;
-  place-items:center;
-  font-size:23px;
+
+button {
+  cursor: pointer;
+  border: none;
 }
-.brand small{
-  display:block;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#777d70;
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  background: #fff;
+  position: relative;
+  padding-bottom: 85px;
+  overflow: hidden;
 }
-.menu{
-  border:1px solid #e2e6d9;
-  background:white;
-  color:var(--olive);
-  border-radius:12px;
-  padding:10px 14px;
-  font-weight:bold;
+
+/* HEADER */
+
+.header {
+  background: linear-gradient(135deg, #031c10, #0b4428);
+  color: white;
+  padding: 18px 20px 24px;
+  border-radius: 0 0 28px 28px;
 }
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:28px 18px 50px;
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.hero{
-  display:grid;
-  grid-template-columns:1.05fr .95fr;
-  gap:28px;
-  align-items:center;
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
-.tag{
-  display:inline-block;
-  background:var(--light);
-  color:var(--olive);
-  padding:8px 13px;
-  border-radius:20px;
-  font-size:13px;
-  font-weight:bold;
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
 }
-h1{
-  font-size:clamp(32px,5vw,52px);
-  line-height:1.35;
-  margin:16px 0 10px;
+
+.logo-name {
+  font-size: 27px;
+  font-weight: 900;
 }
-h1 span{color:var(--olive)}
-.lead{
-  color:#777d70;
-  font-size:16px;
-  line-height:1.9;
-  margin:0 0 22px;
+
+.logo-name span {
+  color: var(--gold);
 }
-.booking{
-  background:white;
-  border:1px solid #e6e9df;
-  border-radius:24px;
-  padding:22px;
-  box-shadow:0 12px 35px #27351a0b;
+
+.logo-sub {
+  font-size: 10px;
+  color: #c9d9ce;
+  margin-top: -7px;
 }
-.booking h2{font-size:20px;margin:0 0 17px}
-.field{margin:12px 0}
-label{
-  display:block;
-  font-size:13px;
-  color:#68705d;
-  margin-bottom:7px;
-  font-weight:bold;
+
+.profile {
+  background: #ffffff15;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  width: 43px;
+  height: 43px;
+  color: white;
+  font-size: 20px;
 }
-input,select{
-  width:100%;
-  padding:14px;
-  border:1px solid #e0e5d8;
-  border-radius:13px;
-  background:#fbfcf9;
-  font-size:15px;
-  outline-color:var(--olive);
+
+.greeting {
+  margin-top: 23px;
 }
-.primary{
-  width:100%;
-  border:0;
-  background:var(--olive);
-  color:white;
-  padding:15px;
-  border-radius:14px;
-  font-size:16px;
-  font-weight:bold;
-  margin-top:10px;
-  cursor:pointer;
+
+.greeting h2 {
+  font-size: 23px;
+  font-weight: 900;
 }
-.primary:hover{background:var(--dark)}
-.map{
-  height:330px;
-  border-radius:24px;
-  background:#e8eddf;
-  position:relative;
-  overflow:hidden;
-  border:1px solid #dfe5d5;
+
+.greeting p {
+  color: #d0dfd5;
+  font-size: 13px;
 }
-.map svg{width:100%;height:100%;position:absolute}
-.map-label{
-  position:absolute;
-  top:15px;
-  right:15px;
-  background:white;
-  padding:9px 13px;
-  border-radius:12px;
-  font-size:13px;
-  font-weight:bold;
-  color:var(--olive);
+
+/* MAP */
+
+.map {
+  height: 285px;
+  margin: 15px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  background-color: #e5e9df;
+  background-image:
+    linear-gradient(30deg, transparent 45%, #fff 46%, #fff 49%, transparent 50%),
+    linear-gradient(120deg, transparent 45%, #fff 46%, #fff 49%, transparent 50%),
+    linear-gradient(80deg, transparent 60%, #d4e4ce 61%, #d4e4ce 72%, transparent 73%),
+    linear-gradient(10deg, transparent 30%, #fff 31%, #fff 34%, transparent 35%),
+    linear-gradient(170deg, transparent 70%, #fff 71%, #fff 74%, transparent 75%);
+  background-size: 100px 110px, 130px 100px, 100% 100%, 170px 130px, 150px 120px;
 }
-.map-pin{
-  position:absolute;
-  top:48%;
-  left:48%;
-  background:var(--olive);
-  color:white;
-  border:4px solid white;
-  width:48px;
-  height:48px;
-  border-radius:50% 50% 50% 0;
-  transform:rotate(-45deg);
-  display:grid;
-  place-items:center;
+
+.map-label {
+  position: absolute;
+  background: white;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 3px 10px #0001;
 }
-.map-pin span{transform:rotate(45deg)}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-  margin-top:32px;
+
+.label1 {
+  top: 20px;
+  right: 20px;
 }
-.card{
-  background:white;
-  border:1px solid #e8ebdf;
-  border-radius:18px;
-  padding:19px;
+
+.label2 {
+  bottom: 30px;
+  left: 25px;
 }
-.card .icon{
-  width:42px;
-  height:42px;
-  border-radius:13px;
-  background:var(--light);
-  display:grid;
-  place-items:center;
-  font-size:22px;
-  margin-bottom:12px;
+
+.route {
+  position: absolute;
+  top: 20%;
+  left: 10%;
+  width: 80%;
+  height: 65%;
 }
-.card h3{margin:0 0 7px;font-size:16px}
-.card p{
-  margin:0;
-  color:#777d70;
-  font-size:13px;
-  line-height:1.7;
+
+.pin {
+  position: absolute;
+  font-size: 28px;
 }
-footer{
-  text-align:center;
-  padding:24px;
-  color:#858b7b;
-  font-size:12px;
+
+.pin.start {
+  bottom: 18%;
+  right: 20%;
 }
-@media(max-width:760px){
-  header{padding:0 16px}
-  .hero{grid-template-columns:1fr;gap:20px}
-  .map{height:230px;order:-1}
-  main{padding:20px 14px 35px}
-  .cards{grid-template-columns:1fr}
-  .lead{font-size:14px}
-  h1{font-size:34px}
+
+.pin.end {
+  top: 15%;
+  left: 18%;
+}
+
+.car-map {
+  position: absolute;
+  top: 45%;
+  left: 43%;
+  font-size: 30px;
+  background: white;
+  padding: 7px;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px #0002;
+}
+
+.map-status {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #06351f;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 30px;
+  font-size: 11px;
+}
+
+/* MAIN */
+
+.content {
+  padding: 0 18px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 15px 0;
+}
+
+.location-box {
+  background: white;
+  border: 1px solid #e4e9e3;
+  border-radius: 20px;
+  padding: 14px;
+  box-shadow: 0 4px 15px #00000006;
+}
+
+.location-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.location-row + .location-row {
+  margin-top: 14px;
+}
+
+.location-icon {
+  width: 35px;
+  height: 35px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 19px;
+  flex-shrink: 0;
+}
+
+.green-icon {
+  background: #e4f4e8;
+}
+
+.red-icon {
+  background: #fff0ed;
+}
+
+.location-input {
+  flex: 1;
+  min-width: 0;
+}
+
+.location-input label {
+  display: block;
+  font-size: 11px;
+  color: #718075;
+}
+
+.location-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  padding: 3px 0;
+}
+
+.swap {
+  background: #f0f4ee;
+  color: #0b4428;
+  border-radius: 10px;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+}
+
+/* RIDES */
+
+.rides {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ride {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border: 2px solid #edf0ec;
+  border-radius: 18px;
+  background: white;
+  transition: .2s;
+}
+
+.ride.selected {
+  border-color: #0b713c;
+  background: #f0faf2;
+}
+
+.ride-icon {
+  width: 52px;
+  height: 48px;
+  border-radius: 13px;
+  background: #edf3eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+}
+
+.ride-info {
+  flex: 1;
+}
+
+.ride-info h3 {
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.ride-info p {
+  font-size: 11px;
+  color: #7a877d;
+}
+
+.ride-price {
+  font-size: 16px;
+  font-weight: 900;
+  color: #073d21;
+}
+
+.ride-price small {
+  font-size: 10px;
+}
+
+.ride-check {
+  color: #0b713c;
+  font-size: 19px;
+}
+
+/* BUTTON */
+
+.request-btn {
+  width: 100%;
+  margin-top: 17px;
+  background: linear-gradient(135deg, #f6c526, #e6aa08);
+  color: #092817;
+  border-radius: 17px;
+  padding: 16px;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 5px 15px #f6c52635;
+}
+
+.request-btn:active {
+  transform: scale(.98);
+}
+
+.secure {
+  text-align: center;
+  color: #78877c;
+  font-size: 11px;
+  margin-top: 12px;
+}
+
+/* BOTTOM NAV */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 75px;
+  background: white;
+  border-top: 1px solid #e8ede8;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  z-index: 20;
+}
+
+.nav-item {
+  flex: 1;
+  text-align: center;
+  color: #8a968d;
+  font-size: 11px;
+  font-weight: 700;
+  background: transparent;
+  padding: 8px 0;
+}
+
+.nav-item .nav-icon {
+  display: block;
+  font-size: 22px;
+  margin-bottom: 2px;
+}
+
+.nav-item.active {
+  color: #0b4428;
+}
+
+.nav-item.active .nav-icon {
+  color: #d9a900;
+}
+
+/* EXTRA */
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.simple-page {
+  padding: 25px 20px;
+}
+
+.simple-card {
+  background: #f3f7f2;
+  border-radius: 20px;
+  padding: 22px;
+  margin-top: 15px;
+  text-align: center;
+}
+
+.simple-card h2 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.simple-card p {
+  color: #728075;
+  font-size: 13px;
+}
+
+.action-small {
+  background: #0b4428;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 12px;
+  margin-top: 15px;
+  font-weight: 800;
+}
+
+@media (min-width: 600px) {
+  body {
+    background: #e4eae3;
+  }
+
+  .app {
+    box-shadow: 0 0 40px #00000010;
+  }
 }
 </style>
 </head>
+
 <body>
 
-<header>
-  <div class="brand">
-    <div class="logo">↗</div>
-    <div>وَصَلْنِي
-      <small>WASSLNI · BY SZ11</small>
+<div class="app">
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-top">
+      <div class="logo">
+        <div class="logo-icon">🚘</div>
+        <div>
+          <div class="logo-name">وصل<span>ني</span></div>
+          <div class="logo-sub">BY SZ11</div>
+        </div>
+      </div>
+
+      <button class="profile" onclick="showPage('account')">👤</button>
+    </div>
+
+    <div class="greeting">
+      <h2>مرحبا بك 👋</h2>
+      <p>فين بغيتي نمشيو اليوم؟</p>
+    </div>
+  </header>
+
+  <!-- HOME -->
+  <div class="page active" id="home">
+
+    <!-- MAP -->
+    <div class="map">
+      <span class="map-label label1">📍 وسط جرسيف</span>
+      <span class="map-label label2">حي المسيرة</span>
+      <span class="map-status">● خريطة تجريبية</span>
+
+      <svg class="route" viewBox="0 0 300 200">
+        <path d="M50 170 C70 120, 100 150, 130 90 S210 70, 250 25"
+              fill="none" stroke="#ffffff" stroke-width="12"
+              stroke-linecap="round"/>
+        <path d="M50 170 C70 120, 100 150, 130 90 S210 70, 250 25"
+              fill="none" stroke="#0b713c" stroke-width="6"
+              stroke-linecap="round"/>
+      </svg>
+
+      <div class="pin start">📍</div>
+      <div class="pin end">🔴</div>
+      <div class="car-map">🚗</div>
+    </div>
+
+    <main class="content">
+
+      <h3 class="section-title">حدد الرحلة ديالك</h3>
+
+      <!-- LOCATIONS -->
+      <div class="location-box">
+
+        <div class="location-row">
+          <div class="location-icon green-icon">🟢</div>
+
+          <div class="location-input">
+            <label>منين غادي تنطلق؟</label>
+            <input id="from" type="text"
+                   placeholder="مثال: وسط جرسيف">
+          </div>
+
+          <button class="swap" onclick="swapLocations()">⇅</button>
+        </div>
+
+        <div class="location-row">
+          <div class="location-icon red-icon">📍</div>
+
+          <div class="location-input">
+            <label>فين غادي؟</label>
+            <input id="to" type="text"
+                   placeholder="مثال: حي المسيرة">
+          </div>
+        </div>
+
+      </div>
+
+      <!-- RIDES -->
+      <h3 class="section-title">اختار السيارة</h3>
+
+      <div class="rides">
+
+        <div class="ride selected" onclick="selectRide(this, 'اقتصادي', 12)">
+          <div class="ride-icon">🚗</div>
+          <div class="ride-info">
+            <h3>وصلني اقتصادي</h3>
+            <p>1 - 4 أشخاص · مناسب للرحلات اليومية</p>
+          </div>
+          <div class="ride-price">12 <small>DH</small></div>
+          <div class="ride-check">●</div>
+        </div>
+
+        <div class="ride" onclick="selectRide(this, 'مريح', 18)">
+          <div class="ride-icon">🚙</div>
+          <div class="ride-info">
+            <h3>وصلني مريح</h3>
+            <p>1 - 4 أشخاص · راحة أكثر</p>
+          </div>
+          <div class="ride-price">18 <small>DH</small></div>
+          <div class="ride-check">○</div>
+        </div>
+
+        <div class="ride" onclick="selectRide(this, 'كبير', 25)">
+          <div class="ride-icon">🚐</div>
+          <div class="ride-info">
+            <h3>وصلني كبير</h3>
+            <p>1 - 6 أشخاص · مساحة واسعة</p>
+          </div>
+          <div class="ride-price">25 <small>DH</small></div>
+          <div class="ride-check">○</div>
+        </div>
+
+      </div>
+
+      <button class="request-btn" onclick="requestRide()">
+        🚘 طلب الرحلة
+      </button>
+
+      <div class="secure">
+        🔒 وصلني — رحلتك براحة وأمان
+      </div>
+
+    </main>
+  </div>
+
+  <!-- MY RIDES -->
+  <div class="page simple-page" id="trips">
+    <h2>رحلاتي 🧭</h2>
+
+    <div class="simple-card">
+      <h2>🚘</h2>
+      <h2>رحلاتك غادي تبان هنا</h2>
+      <p>ملي تطلب رحلة، غادي تلقى تفاصيلها في هذا القسم.</p>
     </div>
   </div>
-  <button class="menu"
-  onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
-  احجز رحلة
-  </button>
-</header>
 
-<main>
-<section class="hero">
-<div>
-  <span class="tag">🌿 تنقّل ذكي في جرسيف</span>
-  <h1>رحلتك تبدأ<br><span>من هنا.</span></h1>
-  <p class="lead">
-  طريقة بسيطة للتواصل مع السائقين واكتشاف خيارات التنقل داخل مدينتك.
-  وَصَلْنِي — قريب منك، خطوة بخطوة.
-  </p>
+  <!-- MESSAGES -->
+  <div class="page simple-page" id="messages">
+    <h2>الرسائل 💬</h2>
 
-  <div class="booking" id="booking">
-    <h2>فين بغيتي تمشي؟</h2>
-
-    <div class="field">
-      <label for="from">📍 نقطة الانطلاق</label>
-      <input id="from" placeholder="مثلاً: وسط مدينة جرسيف">
+    <div class="simple-card">
+      <h2>💬</h2>
+      <h2>الدردشة ديالك</h2>
+      <p>هنا غادي تكون الدردشة بين الراكب والسائق.</p>
     </div>
+  </div>
 
-    <div class="field">
-      <label for="to">🏁 الوجهة</label>
-      <input id="to" placeholder="فين باغي توصل؟">
+  <!-- ACCOUNT -->
+  <div class="page simple-page" id="account">
+    <h2>حسابي 👤</h2>
+
+    <div class="simple-card">
+      <h2>مرحبا بك في وصلني</h2>
+      <p>سجل الدخول أو أنشئ حساب جديد للانطلاق.</p>
+      <button class="action-small" onclick="alert('التسجيل سيتم ربطه بـ Firebase')">
+        إنشاء حساب
+      </button>
+      <button class="action-small" onclick="alert('تسجيل الدخول سيتم ربطه بـ Firebase')">
+        تسجيل الدخول
+      </button>
     </div>
+  </div>
 
-    <div class="field">
-      <label for="ride">نوع الرحلة</label>
-      <select id="ride">
-        <option>رحلة داخل المدينة</option>
-        <option>رحلة خارج المدينة</option>
-      </select>
-    </div>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
 
-    <button class="primary" onclick="requestRide()">
-      متابعة الطلب ←
+    <button class="nav-item active" onclick="showPage('home', this)">
+      <span class="nav-icon">⌂</span>
+      الرئيسية
     </button>
-  </div>
+
+    <button class="nav-item" onclick="showPage('trips', this)">
+      <span class="nav-icon">🕘</span>
+      رحلاتي
+    </button>
+
+    <button class="nav-item" onclick="showPage('messages', this)">
+      <span class="nav-icon">💬</span>
+      الرسائل
+    </button>
+
+    <button class="nav-item" onclick="showPage('account', this)">
+      <span class="nav-icon">👤</span>
+      حسابي
+    </button>
+
+  </nav>
+
 </div>
-
-<div class="map">
-<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
-  <rect width="500" height="400" fill="#e8eddf"/>
-  <path d="M-20 60 Q120 110 200 35 T520 100
-  M-30 180 Q140 130 260 220 T530 180
-  M-20 300 Q130 250 250 330 T520 280"
-  stroke="#d3ddc7" stroke-width="20" fill="none"/>
-  <path d="M40 -10 L110 410 M220 -20 L270 420
-  M390 -10 L350 410 M-20 130 L520 240
-  M-20 350 L520 70"
-  stroke="#fff" stroke-width="13" fill="none"/>
-  <g fill="#cbd8bd">
-    <rect x="40" y="30" width="60" height="35" rx="6"/>
-    <rect x="150" y="90" width="45" height="70" rx="6"/>
-    <rect x="310" y="30" width="60" height="50" rx="6"/>
-    <rect x="410" y="260" width="55" height="70" rx="6"/>
-    <rect x="90" y="290" width="75" height="45" rx="6"/>
-  </g>
-</svg>
-<div class="map-label">جرسيف · المغرب</div>
-<div class="map-pin"><span>🚗</span></div>
-</div>
-</section>
-
-<section class="cards">
-  <article class="card">
-    <div class="icon">🚘</div>
-    <h3>رحلات سهلة</h3>
-    <p>واجهة بسيطة لتحديد الانطلاق والوجهة.</p>
-  </article>
-  <article class="card">
-    <div class="icon">💬</div>
-    <h3>تواصل مباشر</h3>
-    <p>مخطط لإضافة محادثة بين الراكب والسائق.</p>
-  </article>
-  <article class="card">
-    <div class="icon">🌱</div>
-    <h3>بروح جرسيف</h3>
-    <p>مشروع محلي بهوية عصرية من SZ11.</p>
-  </article>
-</section>
-</main>
-
-<footer>
-وَصَلْنِي WASSLNI © 2026 · BY SZ11 · نموذج تجريبي
-</footer>
 
 <script>
-function requestRide(){
-  const from=document.getElementById('from').value.trim();
-  const to=document.getElementById('to').value.trim();
 
-  if(!from||!to){
-    alert('عافاك عمر نقطة الانطلاق والوجهة أولاً.');
+let selectedRide = {
+  name: "اقتصادي",
+  price: 12
+};
+
+function selectRide(element, name, price) {
+
+  document.querySelectorAll(".ride").forEach(ride => {
+    ride.classList.remove("selected");
+    ride.querySelector(".ride-check").textContent = "○";
+  });
+
+  element.classList.add("selected");
+  element.querySelector(".ride-check").textContent = "●";
+
+  selectedRide.name = name;
+  selectedRide.price = price;
+}
+
+function swapLocations() {
+  const from = document.getElementById("from");
+  const to = document.getElementById("to");
+
+  const temp = from.value;
+  from.value = to.value;
+  to.value = temp;
+}
+
+function requestRide() {
+
+  const from = document.getElementById("from").value.trim();
+  const to = document.getElementById("to").value.trim();
+
+  if (!from || !to) {
+    alert("عافاك دخل مكان الانطلاق والوجهة ديالك.");
     return;
   }
 
-  alert('تم تسجيل تفاصيل الرحلة في هذا النموذج التجريبي. حجز الرحلات الحقيقي سيتم تفعيله في مرحلة لاحقة.');
+  alert(
+    "تم تجهيز طلب الرحلة! 🚘\n\n" +
+    "من: " + from + "\n" +
+    "إلى: " + to + "\n" +
+    "السيارة: وصلني " + selectedRide.name + "\n" +
+    "الثمن التجريبي: " + selectedRide.price + " درهم\n\n" +
+    "هاد النموذج تجريبي، خاص ربطه بقاعدة بيانات والسائقين."
+  );
 }
+
+function showPage(pageId, button) {
+
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.remove("active");
+  });
+
+  document.getElementById(pageId).classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(nav => {
+    nav.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  } else {
+    document.querySelectorAll(".nav-item").forEach(nav => {
+      if (nav.textContent.includes("حسابي")) {
+        nav.classList.add("active");
+      }
+    });
+  }
+
+}
+
 </script>
+
 </body>
 </html>
