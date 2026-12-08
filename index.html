@@ -1,0 +1,329 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وصلني | WASSLNI by SZ11</title>
+<style>
+:root {
+  --olive:#596b38;
+  --dark:#405126;
+  --light:#edf1e5;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Tahoma,Arial,sans-serif;
+  background:#f5f7f2;
+  color:#20251b;
+}
+header{
+  height:72px;
+  background:white;
+  border-bottom:1px solid #e7eadf;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 6%;
+  position:sticky;
+  top:0;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  color:var(--olive);
+  font-weight:bold;
+  font-size:23px;
+}
+.logo{
+  width:42px;
+  height:42px;
+  background:var(--olive);
+  border-radius:14px;
+  color:white;
+  display:grid;
+  place-items:center;
+  font-size:23px;
+}
+.brand small{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#777d70;
+}
+.menu{
+  border:1px solid #e2e6d9;
+  background:white;
+  color:var(--olive);
+  border-radius:12px;
+  padding:10px 14px;
+  font-weight:bold;
+}
+main{
+  max-width:1100px;
+  margin:auto;
+  padding:28px 18px 50px;
+}
+.hero{
+  display:grid;
+  grid-template-columns:1.05fr .95fr;
+  gap:28px;
+  align-items:center;
+}
+.tag{
+  display:inline-block;
+  background:var(--light);
+  color:var(--olive);
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:13px;
+  font-weight:bold;
+}
+h1{
+  font-size:clamp(32px,5vw,52px);
+  line-height:1.35;
+  margin:16px 0 10px;
+}
+h1 span{color:var(--olive)}
+.lead{
+  color:#777d70;
+  font-size:16px;
+  line-height:1.9;
+  margin:0 0 22px;
+}
+.booking{
+  background:white;
+  border:1px solid #e6e9df;
+  border-radius:24px;
+  padding:22px;
+  box-shadow:0 12px 35px #27351a0b;
+}
+.booking h2{font-size:20px;margin:0 0 17px}
+.field{margin:12px 0}
+label{
+  display:block;
+  font-size:13px;
+  color:#68705d;
+  margin-bottom:7px;
+  font-weight:bold;
+}
+input,select{
+  width:100%;
+  padding:14px;
+  border:1px solid #e0e5d8;
+  border-radius:13px;
+  background:#fbfcf9;
+  font-size:15px;
+  outline-color:var(--olive);
+}
+.primary{
+  width:100%;
+  border:0;
+  background:var(--olive);
+  color:white;
+  padding:15px;
+  border-radius:14px;
+  font-size:16px;
+  font-weight:bold;
+  margin-top:10px;
+  cursor:pointer;
+}
+.primary:hover{background:var(--dark)}
+.map{
+  height:330px;
+  border-radius:24px;
+  background:#e8eddf;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #dfe5d5;
+}
+.map svg{width:100%;height:100%;position:absolute}
+.map-label{
+  position:absolute;
+  top:15px;
+  right:15px;
+  background:white;
+  padding:9px 13px;
+  border-radius:12px;
+  font-size:13px;
+  font-weight:bold;
+  color:var(--olive);
+}
+.map-pin{
+  position:absolute;
+  top:48%;
+  left:48%;
+  background:var(--olive);
+  color:white;
+  border:4px solid white;
+  width:48px;
+  height:48px;
+  border-radius:50% 50% 50% 0;
+  transform:rotate(-45deg);
+  display:grid;
+  place-items:center;
+}
+.map-pin span{transform:rotate(45deg)}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:14px;
+  margin-top:32px;
+}
+.card{
+  background:white;
+  border:1px solid #e8ebdf;
+  border-radius:18px;
+  padding:19px;
+}
+.card .icon{
+  width:42px;
+  height:42px;
+  border-radius:13px;
+  background:var(--light);
+  display:grid;
+  place-items:center;
+  font-size:22px;
+  margin-bottom:12px;
+}
+.card h3{margin:0 0 7px;font-size:16px}
+.card p{
+  margin:0;
+  color:#777d70;
+  font-size:13px;
+  line-height:1.7;
+}
+footer{
+  text-align:center;
+  padding:24px;
+  color:#858b7b;
+  font-size:12px;
+}
+@media(max-width:760px){
+  header{padding:0 16px}
+  .hero{grid-template-columns:1fr;gap:20px}
+  .map{height:230px;order:-1}
+  main{padding:20px 14px 35px}
+  .cards{grid-template-columns:1fr}
+  .lead{font-size:14px}
+  h1{font-size:34px}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">↗</div>
+    <div>وَصَلْنِي
+      <small>WASSLNI · BY SZ11</small>
+    </div>
+  </div>
+  <button class="menu"
+  onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+  احجز رحلة
+  </button>
+</header>
+
+<main>
+<section class="hero">
+<div>
+  <span class="tag">🌿 تنقّل ذكي في جرسيف</span>
+  <h1>رحلتك تبدأ<br><span>من هنا.</span></h1>
+  <p class="lead">
+  طريقة بسيطة للتواصل مع السائقين واكتشاف خيارات التنقل داخل مدينتك.
+  وَصَلْنِي — قريب منك، خطوة بخطوة.
+  </p>
+
+  <div class="booking" id="booking">
+    <h2>فين بغيتي تمشي؟</h2>
+
+    <div class="field">
+      <label for="from">📍 نقطة الانطلاق</label>
+      <input id="from" placeholder="مثلاً: وسط مدينة جرسيف">
+    </div>
+
+    <div class="field">
+      <label for="to">🏁 الوجهة</label>
+      <input id="to" placeholder="فين باغي توصل؟">
+    </div>
+
+    <div class="field">
+      <label for="ride">نوع الرحلة</label>
+      <select id="ride">
+        <option>رحلة داخل المدينة</option>
+        <option>رحلة خارج المدينة</option>
+      </select>
+    </div>
+
+    <button class="primary" onclick="requestRide()">
+      متابعة الطلب ←
+    </button>
+  </div>
+</div>
+
+<div class="map">
+<svg viewBox="0 0 500 400" preserveAspectRatio="xMidYMid slice">
+  <rect width="500" height="400" fill="#e8eddf"/>
+  <path d="M-20 60 Q120 110 200 35 T520 100
+  M-30 180 Q140 130 260 220 T530 180
+  M-20 300 Q130 250 250 330 T520 280"
+  stroke="#d3ddc7" stroke-width="20" fill="none"/>
+  <path d="M40 -10 L110 410 M220 -20 L270 420
+  M390 -10 L350 410 M-20 130 L520 240
+  M-20 350 L520 70"
+  stroke="#fff" stroke-width="13" fill="none"/>
+  <g fill="#cbd8bd">
+    <rect x="40" y="30" width="60" height="35" rx="6"/>
+    <rect x="150" y="90" width="45" height="70" rx="6"/>
+    <rect x="310" y="30" width="60" height="50" rx="6"/>
+    <rect x="410" y="260" width="55" height="70" rx="6"/>
+    <rect x="90" y="290" width="75" height="45" rx="6"/>
+  </g>
+</svg>
+<div class="map-label">جرسيف · المغرب</div>
+<div class="map-pin"><span>🚗</span></div>
+</div>
+</section>
+
+<section class="cards">
+  <article class="card">
+    <div class="icon">🚘</div>
+    <h3>رحلات سهلة</h3>
+    <p>واجهة بسيطة لتحديد الانطلاق والوجهة.</p>
+  </article>
+  <article class="card">
+    <div class="icon">💬</div>
+    <h3>تواصل مباشر</h3>
+    <p>مخطط لإضافة محادثة بين الراكب والسائق.</p>
+  </article>
+  <article class="card">
+    <div class="icon">🌱</div>
+    <h3>بروح جرسيف</h3>
+    <p>مشروع محلي بهوية عصرية من SZ11.</p>
+  </article>
+</section>
+</main>
+
+<footer>
+وَصَلْنِي WASSLNI © 2026 · BY SZ11 · نموذج تجريبي
+</footer>
+
+<script>
+function requestRide(){
+  const from=document.getElementById('from').value.trim();
+  const to=document.getElementById('to').value.trim();
+
+  if(!from||!to){
+    alert('عافاك عمر نقطة الانطلاق والوجهة أولاً.');
+    return;
+  }
+
+  alert('تم تسجيل تفاصيل الرحلة في هذا النموذج التجريبي. حجز الرحلات الحقيقي سيتم تفعيله في مرحلة لاحقة.');
+}
+</script>
+</body>
+</html>
